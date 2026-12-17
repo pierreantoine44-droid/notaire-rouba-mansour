@@ -317,7 +317,47 @@ footer{background:var(--forest-d);color:rgba(255,255,255,.5)}
 [data-r]{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 [data-r].in{opacity:1;transform:translateY(0)}
 
-/* ══════ NOSCRIPT FALLBACK ══════ */
+/* ══════ SCROLL PROGRESS ══════ */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,var(--gold),var(--gold-l));z-index:101;width:0;transition:none}
+
+/* ══════ BACK TO TOP ══════ */
+.btt{position:fixed;bottom:5rem;right:1.5rem;z-index:89;width:40px;height:40px;border-radius:50%;background:var(--white);border:1px solid var(--bg3);color:var(--forest);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.08);opacity:0;transform:translateY(10px);pointer-events:none;transition:all .3s;cursor:pointer}
+.btt.vis{opacity:1;transform:translateY(0);pointer-events:auto}
+.btt:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+
+/* ══════ SECTION DIVIDERS ══════ */
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--bg3) 20%,var(--gold) 50%,var(--bg3) 80%,transparent);max-width:300px;margin:0 auto}
+
+/* ══════ PARALLAX SUBTLE ══════ */
+@media(min-width:769px){
+  .hero{background-attachment:fixed}
+  .quote{background-attachment:fixed}
+}
+
+/* ══════ PRINT STYLES ══════ */
+@media print{
+  .topbar,.nav-cta,.burger,.float-phone,.mob-bar,.cta-banner,.hero__card,.hero__btns{display:none!important}
+  .hero{min-height:auto!important;padding:2rem 0!important;background:#fff!important;color:#000!important}
+  .hero__title,.hero__text,.hero__stat-n{color:#000!important}
+  body{font-size:12pt;color:#000;background:#fff}
+  a{color:#000;text-decoration:underline}
+  .svc,.rev{break-inside:avoid;border:1px solid #ccc!important}
+  nav{position:static!important;border-bottom:2px solid #000}
+}
+
+/* ══════ FOCUS VISIBLE ══════ */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ══════ SMOOTH IMG LOAD ══════ */
+img{opacity:1;transition:opacity .3s}
+img[loading="lazy"]{opacity:0}
+img[loading="lazy"].loaded{opacity:1}
+
+/* ══════ ENHANCED CARDS ══════ */
+.svc{backdrop-filter:blur(4px)}
+.rev{position:relative}
+.rev::before{content:'\201C';position:absolute;top:.8rem;right:1.2rem;font-family:var(--serif);font-size:3rem;color:var(--bg3);line-height:1;pointer-events:none}
 
 /* ══════ RESPONSIVE ══════ */
 @media(max-width:1024px){
@@ -355,6 +395,7 @@ footer{background:var(--forest-d);color:rgba(255,255,255,.5)}
 </head>
 <body>
 <noscript><style>[data-r]{opacity:1!important;transform:none!important}</style></noscript>
+<div class="scroll-progress" id="scrollProgress"></div>
 
 <!-- TOP BAR -->
 <div class="topbar">
@@ -421,6 +462,9 @@ footer{background:var(--forest-d);color:rgba(255,255,255,.5)}
   </div>
 </section>
 
+<!-- DIVIDER -->
+<div class="divider"></div>
+
 <!-- CREDENTIALS -->
 <div class="creds">
   <div class="wrap">
@@ -440,10 +484,10 @@ footer{background:var(--forest-d);color:rgba(255,255,255,.5)}
       <p class="sec-desc" data-r>M<sup>e</sup> Mansour offre une gamme complète de services pour particuliers et entreprises.</p>
     </div>
     <div class="svc-grid">
-      <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div><h3 class="svc__name">Droit immobilier</h3><p class="svc__text">Achat, vente, hypothèque, copropriété, servitudes et vérification de titres.</p></div>
-      <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3 class="svc__name">Testament / Mandat</h3><p class="svc__text">Testament notarié et mandat de protection — les actes les plus sûrs au Québec.</p></div>
-      <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg></div><h3 class="svc__name">Règlement de succession</h3><p class="svc__text">Déclaration de transmission, liquidation, partage des biens et clôture.</p></div>
-      <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><h3 class="svc__name">Droit des affaires</h3><p class="svc__text">Constitution de sociétés, conventions d'actionnaires, contrats commerciaux.</p></div>
+      <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div><h3 class="svc__name">Droit immobilier</h3><p class="svc__text">Achat, vente, refinancement hypothécaire, copropriété divise et indivise, servitudes, vérification de titres et certificat de localisation.</p></div>
+      <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3 class="svc__name">Testament / Mandat</h3><p class="svc__text">Testament notarié conservé en voûte, mandat de protection en cas d'inaptitude — les actes les plus sûrs reconnus par le Code civil du Québec.</p></div>
+      <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg></div><h3 class="svc__name">Règlement de succession</h3><p class="svc__text">Recherche testamentaire, déclaration de transmission, inventaire des biens, liquidation, partage successoral et clôture complète du dossier.</p></div>
+      <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><h3 class="svc__name">Droit des affaires</h3><p class="svc__text">Constitution et dissolution de sociétés, conventions d'actionnaires, contrats commerciaux, fusions et réorganisations corporatives.</p></div>
       <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><h3 class="svc__name">Célébration de mariage</h3><p class="svc__text">Union civile célébrée par un officier public, au lieu de votre choix.</p></div>
       <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 class="svc__name">Bail commercial</h3><p class="svc__text">Rédaction et révision de baux commerciaux, protection de vos intérêts.</p></div>
       <div class="svc" data-r><div class="svc__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></div><h3 class="svc__name">Rédaction d'offre d'achat</h3><p class="svc__text">Rédaction et révision d'offres d'achat pour protéger vos droits.</p></div>
@@ -644,6 +688,7 @@ footer{background:var(--forest-d);color:rgba(255,255,255,.5)}
   </div>
 </footer>
 
+<button class="btt" id="btt" aria-label="Retour en haut"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></button>
 <a href="tel:+15145070797" class="float-phone" id="floatPhone" aria-label="Appeler">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
 </a>
@@ -670,6 +715,23 @@ footer{background:var(--forest-d);color:rgba(255,255,255,.5)}
   // Open/Closed
   const ls=document.getElementById('locStatus'),lt=document.getElementById('locText');
   if(ls){const n=new Date(),d=n.getDay(),t=n.getHours()+n.getMinutes()/60;let isOpen=false;if(d>=1&&d<=4&&t>=8.5&&t<16.5)isOpen=true;if(d===5&&t>=8.5&&t<12.5)isOpen=true;ls.classList.add(isOpen?'loc__status--open':'loc__status--closed');lt.textContent=isOpen?'Ouvert maintenant':'Fermé'}
+
+  // Scroll progress bar
+  const sp=document.getElementById('scrollProgress');
+  const btt=document.getElementById('btt');
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=h>0?(window.scrollY/h)*100:0;
+    sp.style.width=pct+'%';
+    btt.classList.toggle('vis',window.scrollY>600);
+  },{passive:true});
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Lazy images - fade in on load
+  document.querySelectorAll('img[loading="lazy"]').forEach(img=>{
+    if(img.complete){img.classList.add('loaded')}
+    else{img.addEventListener('load',()=>img.classList.add('loaded'))}
+  });
 
   // Float phone
   const fp=document.getElementById('floatPhone');
