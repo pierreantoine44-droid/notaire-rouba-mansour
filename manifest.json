@@ -1,0 +1,22 @@
+{
+  "name": "Me Rouba Mansour, notaire",
+  "short_name": "Notaire Mansour",
+  "description": "Étude notariale au Plateau Mont-Royal, Montréal. Droit immobilier, testaments, mandats, successions, droit des affaires.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#1B3A2D",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/logo-cropped.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/logo-cropped.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
