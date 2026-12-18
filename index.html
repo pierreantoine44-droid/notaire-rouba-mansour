@@ -334,6 +334,46 @@ footer{background:var(--forest-d);color:rgba(255,255,255,.5)}
   .quote{background-attachment:fixed}
 }
 
+/* ══════ PHILOSOPHY ══════ */
+.philo{background:var(--forest);padding:clamp(3.5rem,7vw,6rem) 0;position:relative;overflow:hidden}
+.philo::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 80% 20%,rgba(176,141,87,.1),transparent)}
+.philo .wrap{position:relative;z-index:1}
+.philo .sec-title{color:#fff}
+.philo .sec-desc{color:rgba(255,255,255,.5)}
+.philo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.philo-step{text-align:center;padding:2rem 1.5rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;transition:all .3s var(--ease)}
+.philo-step:hover{background:rgba(255,255,255,.08);border-color:var(--gold);transform:translateY(-3px)}
+.philo-step__num{font-family:var(--mono);font-size:.55rem;color:var(--gold-l);letter-spacing:.15em;margin-bottom:1rem}
+.philo-step__icon{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:var(--gold-l)}
+.philo-step__title{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:.5rem}
+.philo-step__text{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* ══════ PUBLICATIONS / CREDENTIALS DETAIL ══════ */
+.pubs{padding:clamp(3.5rem,7vw,6rem) 0;background:var(--bg)}
+.pubs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.pub{text-align:center;padding:1.5rem 1rem}
+.pub__num{font-family:var(--serif);font-size:2.2rem;font-weight:600;color:var(--gold);line-height:1}
+.pub__label{font-size:.72rem;color:var(--ink3);margin-top:.4rem;line-height:1.4}
+
+/* ══════ TARIFS PREVIEW ══════ */
+.tarifs{background:var(--white);padding:clamp(3.5rem,7vw,6rem) 0}
+.tarifs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.tarif{background:var(--bg);border:1px solid transparent;border-radius:8px;padding:2rem 1.5rem;text-align:center;transition:all .3s var(--ease)}
+.tarif:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.05)}
+.tarif--pop{background:var(--forest);color:#fff;border-color:var(--gold);position:relative}
+.tarif--pop .tarif__badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .8rem;border-radius:20px}
+.tarif__icon{color:var(--gold);margin-bottom:.8rem}
+.tarif--pop .tarif__icon{color:var(--gold-l)}
+.tarif__name{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--forest);margin-bottom:.3rem}
+.tarif--pop .tarif__name{color:#fff}
+.tarif__price{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--gold);margin-bottom:.3rem}
+.tarif__note{font-size:.7rem;color:var(--ink4);margin-bottom:1rem}
+.tarif--pop .tarif__note{color:rgba(255,255,255,.4)}
+.tarif__list{text-align:left;display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.5rem}
+.tarif__list-item{font-size:.78rem;color:var(--ink3);display:flex;align-items:flex-start;gap:.4rem}
+.tarif--pop .tarif__list-item{color:rgba(255,255,255,.65)}
+.tarif__list-item::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0}
+
 /* ══════ PRINT STYLES ══════ */
 @media print{
   .topbar,.nav-cta,.burger,.float-phone,.mob-bar,.cta-banner,.hero__card,.hero__btns{display:none!important}
@@ -368,6 +408,9 @@ img[loading="lazy"].loaded{opacity:1}
   .faq-grid{grid-template-columns:1fr}
   .faq-side{position:static}
   .footer__top{grid-template-columns:1fr 1fr}
+  .philo-grid{grid-template-columns:repeat(2,1fr)}
+  .tarifs-grid{grid-template-columns:repeat(2,1fr)}
+  .pubs-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:768px){
   .topbar{display:none}
@@ -381,7 +424,7 @@ img[loading="lazy"].loaded{opacity:1}
   .nav-cta{display:none}
   .hero .wrap{grid-template-columns:1fr;padding-top:3rem;padding-bottom:3rem;min-height:auto}
   .hero__card{margin-top:1rem}
-  .svc-grid,.rev-grid{grid-template-columns:1fr}
+  .svc-grid,.rev-grid,.philo-grid,.tarifs-grid,.pubs-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:.5rem}
   .about-grid{grid-template-columns:1fr}
   .loc-grid{grid-template-columns:1fr}
@@ -416,8 +459,8 @@ img[loading="lazy"].loaded{opacity:1}
     </a>
     <ul class="nav-links" id="navMenu">
       <li><a href="#services">Services</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
       <li><a href="#etude">L'Étude</a></li>
-      <li><a href="#processus">Processus</a></li>
       <li><a href="#avis">Avis</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#emplacement">Emplacement</a></li>
@@ -531,8 +574,108 @@ img[loading="lazy"].loaded{opacity:1}
   </div>
 </section>
 
+<!-- PHILOSOPHY -->
+<section class="philo" id="philosophie">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag" data-r style="color:var(--gold-l)">Notre philosophie</div>
+      <h2 class="sec-title" data-r>Trois engagements<br>envers <i>nos clients</i></h2>
+    </div>
+    <div class="philo-grid">
+      <div class="philo-step" data-r>
+        <div class="philo-step__num">01</div>
+        <div class="philo-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3 class="philo-step__title">Écouter</h3>
+        <p class="philo-step__text">Chaque dossier commence par une écoute attentive de votre situation. Nous prenons le temps de comprendre vos besoins avant de vous conseiller.</p>
+      </div>
+      <div class="philo-step" data-r>
+        <div class="philo-step__num">02</div>
+        <div class="philo-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="philo-step__title">Conseiller</h3>
+        <p class="philo-step__text">En tant qu'officier public impartial, nous vous offrons des conseils juridiques objectifs et adaptés, en toute transparence.</p>
+      </div>
+      <div class="philo-step" data-r>
+        <div class="philo-step__num">03</div>
+        <div class="philo-step__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h3 class="philo-step__title">Protéger</h3>
+        <p class="philo-step__text">Nos actes authentiques ont force probante et exécutoire. Votre sécurité juridique est assurée pour aujourd'hui et pour l'avenir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES CLÉS -->
+<section class="pubs">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag" data-r>L'étude en chiffres</div>
+      <h2 class="sec-title" data-r>Des résultats qui <i>parlent</i></h2>
+    </div>
+    <div class="pubs-grid">
+      <div class="pub" data-r><div class="pub__num">12+</div><div class="pub__label">Années d'expérience<br>au service de nos clients</div></div>
+      <div class="pub" data-r><div class="pub__num">9</div><div class="pub__label">Domaines d'expertise<br>notariale</div></div>
+      <div class="pub" data-r><div class="pub__num">4.7/5</div><div class="pub__label">Note Google<br>sur 56 avis vérifiés</div></div>
+      <div class="pub" data-r><div class="pub__num">100%</div><div class="pub__label">Actes authentiques<br>avec force légale</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- QUOTE -->
 <section class="quote"><div class="wrap"><p class="quote__text" data-r>Le rôle du notaire est de <em>prévenir les litiges</em> et d'assurer la paix juridique entre les parties, avec impartialité et rigueur.</p><p class="quote__by" data-r>M<sup>e</sup> Rouba Mansour</p></div></section>
+
+<!-- TARIFS -->
+<section class="tarifs" id="tarifs">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag" data-r>Nos tarifs</div>
+      <h2 class="sec-title" data-r>Honoraires <i>transparents</i></h2>
+      <p class="sec-desc" data-r>Des tarifs compétitifs communiqués d'avance — aucune surprise. Contactez-nous pour un estimé personnalisé selon votre dossier.</p>
+    </div>
+    <div class="tarifs-grid">
+      <div class="tarif" data-r>
+        <div class="tarif__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div class="tarif__name">Testament notarié</div>
+        <div class="tarif__price">À partir de 350$</div>
+        <div class="tarif__note">par personne · taxes en sus</div>
+        <div class="tarif__list">
+          <div class="tarif__list-item">Consultation et rédaction</div>
+          <div class="tarif__list-item">Conservé en voûte notariale</div>
+          <div class="tarif__list-item">Inscrit au Registre CNQ</div>
+          <div class="tarif__list-item">Aucune vérification au décès</div>
+        </div>
+        <a href="#contact" class="btn btn--dark" style="width:100%;justify-content:center">Demander un estimé</a>
+      </div>
+      <div class="tarif tarif--pop" data-r>
+        <div class="tarif__badge">Populaire</div>
+        <div class="tarif__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div>
+        <div class="tarif__name">Transaction immobilière</div>
+        <div class="tarif__price">À partir de 1 100$</div>
+        <div class="tarif__note">par transaction · taxes en sus</div>
+        <div class="tarif__list">
+          <div class="tarif__list-item">Vérification des titres</div>
+          <div class="tarif__list-item">Rédaction de l'acte de vente</div>
+          <div class="tarif__list-item">Publication au registre foncier</div>
+          <div class="tarif__list-item">Radiation hypothécaire incluse</div>
+          <div class="tarif__list-item">Suivi post-signature</div>
+        </div>
+        <a href="#contact" class="btn btn--gold" style="width:100%;justify-content:center">Demander un estimé</a>
+      </div>
+      <div class="tarif" data-r>
+        <div class="tarif__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="tarif__name">Mandat de protection</div>
+        <div class="tarif__price">À partir de 350$</div>
+        <div class="tarif__note">par personne · taxes en sus</div>
+        <div class="tarif__list">
+          <div class="tarif__list-item">Consultation personnalisée</div>
+          <div class="tarif__list-item">Rédaction sur mesure</div>
+          <div class="tarif__list-item">Entre en vigueur sans tribunal</div>
+          <div class="tarif__list-item">Protège vous et vos proches</div>
+        </div>
+        <a href="#contact" class="btn btn--dark" style="width:100%;justify-content:center">Demander un estimé</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- PROCESS -->
 <section class="process" id="processus">
@@ -680,7 +823,7 @@ img[loading="lazy"].loaded{opacity:1}
   <div class="wrap">
     <div class="footer__top">
       <div><img src="logo-cropped.jpg" alt="Logo Me Rouba Mansour, notaire" loading="lazy" style="height:70px;width:auto;margin-bottom:.5rem;background:white;padding:6px;border-radius:6px"><p class="footer__tagline">Étude notariale au Plateau Mont-Royal. <em>Le droit, au service de l'humain.</em></p></div>
-      <div><div class="footer__col-title">Navigation</div><div class="footer__links"><a href="#services">Services</a><a href="#etude">L'Étude</a><a href="#processus">Processus</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="#emplacement">Emplacement</a><a href="#contact">Contact</a></div></div>
+      <div><div class="footer__col-title">Navigation</div><div class="footer__links"><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#etude">L'Étude</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="#emplacement">Emplacement</a><a href="#contact">Contact</a></div></div>
       <div><div class="footer__col-title">Services</div><div class="footer__links"><a href="#services">Droit immobilier</a><a href="#services">Testaments / Mandats</a><a href="#services">Successions</a><a href="#services">Droit des affaires</a><a href="#services">Mariages</a><a href="#services">Bail commercial</a></div></div>
       <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="tel:+15145070797">(514) 507-0797</a><a href="mailto:info@notairemansour.ca">info@notairemansour.ca</a><a href="#emplacement">5334 Av. du Parc, Bur. 101<br>Montréal, QC H2V 4G7</a></div></div>
     </div>
